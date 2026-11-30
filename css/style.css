@@ -515,19 +515,51 @@ a:hover {
 #albumTitle { margin: 12px 0; }
 #albumPhotos img { display: block; width: 100%; height: auto; border-radius: 12px; }
 
+#albumList {
+  padding: 12px 6px 2px;
+  row-gap: calc(var(--gap) + 10px);
+}
 .gallery-item {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  padding: 0;
   font: inherit;
-  border: 1px solid var(--border);
+  border: 0;
+  background: transparent;
   cursor: pointer;
   border-radius: 12px;
-  overflow: hidden;
-  box-shadow: var(--shadow);
-  background: var(--card-bg);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.2s ease;
 }
-.gallery-item:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+.album-front {
+  position: relative;
+  z-index: 1;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: inherit;
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+}
+.gallery-item.stacked::before,
+.gallery-item.deep-stack::after {
+  content: "";
+  position: absolute;
+  inset: 0 4px 20%;
+  pointer-events: none;
+  border: 1px solid var(--border);
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--card-bg) 80%, var(--text-secondary));
+  box-shadow: 0 1px 4px rgb(0 0 0 / 16%);
+  transform: translateY(-5px) rotate(-2deg);
+}
+.gallery-item.deep-stack::after {
+  z-index: -1;
+  background: color-mix(in srgb, var(--card-bg) 65%, var(--text-secondary));
+  transform: translateY(-8px) rotate(2deg);
+}
+@media (hover: hover) {
+  .gallery-item:hover { transform: translateY(-3px); }
 }
 .gallery-item img {
   width: 100%;

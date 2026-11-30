@@ -150,6 +150,10 @@
       const card = document.createElement('button');
       card.type = 'button';
       card.className = 'gallery-item';
+      card.classList.toggle('stacked', album.photos.length > 1);
+      card.classList.toggle('deep-stack', album.photos.length > 2);
+      const front = document.createElement('span');
+      front.className = 'album-front';
       const cover = new Image();
       cover.alt = '';
       cover.loading = 'lazy';
@@ -157,7 +161,8 @@
       const caption = document.createElement('span');
       caption.className = 'gallery-caption';
       caption.textContent = album.title;
-      card.append(cover, caption);
+      front.append(cover, caption);
+      card.append(front);
       list.append(card);
 
       card.addEventListener('click', () => {
