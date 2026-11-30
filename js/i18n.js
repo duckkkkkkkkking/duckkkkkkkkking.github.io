@@ -14,8 +14,7 @@ const i18n = {
     tabGallery: "Gallery",
 
     // Gallery
-    gallerySelfie: "Selfie",
-    galleryLuxembourg: "Luxembourg",
+    backToAlbums: "← Back to albums",
 
     // CV Sections
     cvEducation: "Education",
@@ -113,8 +112,7 @@ const i18n = {
     tabGallery: "相册",
 
     // Gallery
-    gallerySelfie: "自拍",
-    galleryLuxembourg: "卢森堡",
+    backToAlbums: "← 返回相册列表",
 
     // CV Sections
     cvEducation: "教育背景",

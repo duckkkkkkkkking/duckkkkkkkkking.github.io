@@ -12,6 +12,9 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Build gallery index
+        run: python3 .github/scripts/build_gallery.py
+
       - name: Remove unwanted files
         run: rm -rf .git .github
 

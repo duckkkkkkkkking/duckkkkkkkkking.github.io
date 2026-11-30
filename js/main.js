@@ -58,6 +58,7 @@
     applyTheme();
     applyLanguage();
     renderCV();
+    renderAlbums();
     bindEvents();
   }
 
@@ -106,9 +107,7 @@
     document.querySelectorAll('.tab-en').forEach(el => el.classList.toggle('hidden', currentLang !== 'en'));
     document.querySelectorAll('.tab-zh').forEach(el => el.classList.toggle('hidden', currentLang !== 'zh'));
 
-    // Update gallery captions
-    document.querySelectorAll('.gallery-caption-en').forEach(el => el.classList.toggle('hidden', currentLang !== 'en'));
-    document.querySelectorAll('.gallery-caption-zh').forEach(el => el.classList.toggle('hidden', currentLang !== 'zh'));
+    document.getElementById('backToAlbums').textContent = d.backToAlbums;
 
     // Update lang toggle button
     const langZh = langToggle.querySelector('.lang-zh');
@@ -137,6 +136,54 @@
     // Update content
     document.querySelectorAll('.tab-content').forEach(section => {
       section.classList.toggle('active', section.id === `tab-${tabName}`);
+    });
+  }
+
+  function renderAlbums() {
+    const list = document.getElementById('albumList');
+    const detail = document.getElementById('albumDetail');
+    const title = document.getElementById('albumTitle');
+    const photos = document.getElementById('albumPhotos');
+    let openedCard;
+
+    for (const album of galleryAlbums) {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'gallery-item';
+      const cover = new Image();
+      cover.alt = '';
+      cover.loading = 'lazy';
+      cover.src = album.photos[0];
+      const caption = document.createElement('span');
+      caption.className = 'gallery-caption';
+      caption.textContent = album.title;
+      card.append(cover, caption);
+      list.append(card);
+
+      card.addEventListener('click', () => {
+        openedCard = card;
+        title.textContent = album.title;
+        for (const [index, src] of album.photos.entries()) {
+          const photo = new Image();
+          photo.loading = 'lazy';
+          photo.alt = album.title + ' (' + (index + 1) + '/' + album.photos.length + ')';
+          photo.src = src;
+          const link = document.createElement('a');
+          link.href = src;
+          link.append(photo);
+          photos.append(link);
+        }
+        list.hidden = true;
+        detail.hidden = false;
+        title.focus();
+      });
+    }
+
+    document.getElementById('backToAlbums').addEventListener('click', () => {
+      detail.hidden = true;
+      photos.replaceChildren();
+      list.hidden = false;
+      openedCard.focus();
     });
   }
 
