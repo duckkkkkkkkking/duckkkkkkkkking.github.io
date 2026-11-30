@@ -7,6 +7,10 @@ on:
 
 jobs:
   deploy:
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [120.25.248.165, 8.163.13.221]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -21,17 +25,10 @@ jobs:
       - name: Sync files via rsync over SSH
         uses: burnett01/rsync-deployments@7.0.1
         with:
-          switches: -avzr --delete
+          # Only mirror directories owned by this website.
+          switches: -avzr --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r --delete --include=/gallery/*** --include=/css/*** --include=/js/*** --include=/index.html --include=/photo.jpg --include=/profile.jpg --exclude=*
           path: ./
           remote_path: /var/www/yuxuanhu/
-          remote_host: yuxuanhu.cn
+          remote_host: ${{ matrix.host }}
           remote_user: admin
           remote_key: ${{ secrets.GUANGZHOUSERVERKEYFORPERSONALWEB }}
-
-      - name: Fix directory permissions
-        uses: appleboy/ssh-action@v1.0.3
-        with:
-          host: yuxuanhu.cn
-          username: admin
-          key: ${{ secrets.GUANGZHOUSERVERKEYFORPERSONALWEB }}
-          script: find /var/www/yuxuanhu -type d -exec chmod 755 {} \;
