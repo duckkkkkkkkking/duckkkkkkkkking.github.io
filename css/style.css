@@ -2,60 +2,50 @@
    CSS Custom Properties (Theme Variables)
    ============================================================ */
 :root {
+  color-scheme: light;
   --bg-primary: #ffffff;
-  --bg-secondary: #f8f9fa;
-  --bg-sidebar: #f0f2f5;
-  --bg-sidebar-card: #ffffff;
-  --text-primary: #212529;
-  --text-secondary: #6c757d;
-  --text-sidebar: #212529;
-  --text-sidebar-muted: #6c757d;
-  --text-sidebar-heading: #212529;
-  --accent: #4a90d9;
-  --accent-hover: #357abd;
-  --accent-sidebar: #4a90d9;
-  --border: #dee2e6;
-  --border-sidebar: #dee2e6;
-  --shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
-  --card-bg: #ffffff;
-  --tab-active-bg: #ffffff;
+  --bg-secondary: #f0fbf5;
+  --bg-sidebar: #daf4e8;
+  --text-primary: #102a21;
+  --text-secondary: #354f44;
+  --accent: #116346;
+  --accent-hover: #08492f;
+  --border: #b6d8c9;
+  --border-sidebar: #a8cfbc;
+  --shadow: 0 2px 12px rgb(16 68 47 / 12%);
+  --card-bg: #f4fcf8;
+  --tab-active-bg: var(--bg-sidebar);
   --tab-inactive-bg: transparent;
-  --tab-hover-bg: #f0f0f0;
-  --toggle-bg: #e9ecef;
-  --toggle-text: #495057;
-  --scrollbar-thumb: #c0c0c0;
-  --scrollbar-track: #f0f0f0;
-  --divider-sidebar: rgba(0,0,0,0.1);
-  --social-bg: #e9ecef;
-  --social-color: #495057;
+  --tab-hover-bg: var(--bg-secondary);
+  --toggle-bg: #d0eddf;
+  --scrollbar-thumb: #81ae99;
+
+  --text-sidebar: var(--text-primary);
+  --text-sidebar-muted: var(--text-secondary);
+  --text-sidebar-heading: var(--text-primary);
+  --accent-sidebar: var(--accent);
+  --toggle-text: var(--text-primary);
+  --scrollbar-track: var(--bg-secondary);
+  --divider-sidebar: var(--border-sidebar);
+  --social-bg: var(--toggle-bg);
+  --social-color: var(--accent);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg-primary: #191c1b;
-  --bg-secondary: #171a19;
-  --bg-sidebar: #202523;
-  --text-primary: #e7e8e1;
-  --text-secondary: #b2bbb5;
-  --text-sidebar: var(--text-primary);
-  --text-sidebar-muted: var(--text-secondary);
-  --text-sidebar-heading: #f2f2e9;
-  --accent: #abcfb7;
-  --accent-hover: #d2e9d7;
-  --accent-sidebar: var(--accent);
-  --border: #3b4440;
-  --border-sidebar: #35403a;
-  --shadow: 0 5px 18px rgb(0 0 0 / 20%);
-  --card-bg: #252a27;
-  --tab-active-bg: #28342c;
-  --tab-hover-bg: #242c27;
-  --toggle-bg: #272e29;
-  --toggle-text: #d4dcd5;
-  --scrollbar-thumb: #59665e;
-  --scrollbar-track: var(--bg-primary);
-  --divider-sidebar: var(--border-sidebar);
-  --social-bg: #303933;
-  --social-color: #d4dfd6;
+  --bg-primary: #080c0a;
+  --bg-secondary: #0e211a;
+  --bg-sidebar: #113729;
+  --text-primary: #f1fff7;
+  --text-secondary: #c7dece;
+  --accent: #92edc0;
+  --accent-hover: #c0ffdf;
+  --border: #345b48;
+  --border-sidebar: #3f7057;
+  --shadow: 0 5px 18px rgb(0 0 0 / 32%);
+  --card-bg: #132d23;
+  --toggle-bg: #204735;
+  --scrollbar-thumb: #537e67;
 }
 
 /* ============================================================
@@ -75,12 +65,16 @@ html {
 body {
   display: flex;
   flex-direction: column;
-  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  font-family: "Times New Roman", Times, "Songti SC", SimSun, "Noto Serif CJK SC", serif;
   background: var(--bg-primary);
   color: var(--text-primary);
   line-height: 1.6;
   min-height: 100vh;
   transition: background 0.3s ease, color 0.3s ease;
+}
+
+button {
+  font-family: inherit;
 }
 
 a {
@@ -139,7 +133,7 @@ a:hover {
 }
 .toggle-btn:hover {
   background: var(--accent);
-  color: #fff;
+  color: var(--bg-primary);
   border-color: var(--accent);
 }
 .toggle-btn i {
@@ -158,14 +152,14 @@ a:hover {
   font-weight: 300;
 }
 #langToggle:hover .lang-zh::after {
-  color: rgba(255,255,255,0.7);
+  color: var(--bg-primary);
 }
 .active-lang {
   color: var(--accent);
   font-weight: 700;
 }
 #langToggle:hover .active-lang {
-  color: #fff;
+  color: var(--bg-primary);
 }
 
 /* ============================================================
@@ -291,7 +285,7 @@ a:hover {
 }
 .social-link:hover {
   background: var(--accent-sidebar);
-  color: #fff;
+  color: var(--bg-primary);
 }
 
 /* ============================================================
@@ -702,14 +696,7 @@ a:hover {
   border-bottom-color: var(--accent);
 }
 
-[data-theme="dark"] .toggle-btn:hover,
-[data-theme="dark"] .social-link:hover,
-[data-theme="dark"] #langToggle:hover .active-lang,
-[data-theme="dark"] #langToggle:hover .lang-zh::after {
-  color: var(--bg-primary);
-}
-
-[data-theme="dark"] :focus-visible {
+:focus-visible {
   outline: 2px solid var(--accent-hover);
   outline-offset: 2px;
 }
