@@ -510,8 +510,8 @@ a:hover {
 #albumPhotos img { display: block; width: 100%; height: auto; border-radius: 12px; }
 
 #albumList {
-  padding: 20px 8px 4px;
-  row-gap: calc(var(--gap) + 14px);
+  padding: clamp(20px, 1.4vw, 48px) 8px 4px;
+  row-gap: calc(var(--gap) + clamp(14px, 1vw, 36px));
 }
 .gallery-item {
   position: relative;
@@ -545,13 +545,13 @@ a:hover {
   border-radius: inherit;
   background: color-mix(in srgb, var(--card-bg) 80%, var(--text-secondary));
   box-shadow: 0 1px 4px rgb(0 0 0 / 16%);
-  transform: translateY(-4px) rotate(-1deg);
+  transform: translateY(-4px) rotate(-3deg);
 }
 .gallery-item.deep-stack::after {
   z-index: -1;
   background: color-mix(in srgb, var(--card-bg) 65%, var(--text-secondary));
   inset-inline: 4%;
-  transform: translateY(-8px) rotate(-2deg);
+  transform: translateY(-8px) rotate(-6deg);
 }
 .gallery-item:hover .album-front { border-color: var(--accent); }
 .gallery-item img {
