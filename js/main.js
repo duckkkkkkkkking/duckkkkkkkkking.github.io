@@ -185,6 +185,9 @@
     sections.push(renderSection(d.cvICExperience, 'fa-microchip', () => {
       let html = '';
       html += `<div class="cv-experience-item">
+        <div class="cv-item-title">${d.edaElite2026}</div>
+      </div>`;
+      html += `<div class="cv-experience-item">
         <div class="cv-item-title">${d.icExp1.title}</div>
         <div class="cv-item-desc">${d.icExp1.desc}</div>
       </div>`;

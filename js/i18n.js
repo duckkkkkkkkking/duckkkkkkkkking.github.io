@@ -56,6 +56,7 @@ const i18n = {
     },
 
     // IC Experience
+    edaElite2026: "Ranked 3rd in China Postgraduate IC Innovation Competition 2026 EDA Elite Challenge Contest Huawei Hisilicon Problem",
     icExp1: {
       title: "Ranked 11th in ICCAD Contest 2025 C Problem",
       desc: "Incremental Placement Optimization Beyond Detailed Placement"
@@ -135,7 +136,7 @@ const i18n = {
       school: "鲁汶大学 (KUL)",
       location: "比利时",
       date: "2024 – 2026",
-      degree: "电子与ICT工程工学学士，2026年7月毕业"
+      degree: "电子与信息通信工程学士，2026 年 7 月毕业"
     },
     edu3: {
       school: "华南理工大学 (SCUT)",
@@ -154,6 +155,7 @@ const i18n = {
     },
 
     // IC Experience
+    edaElite2026: "2026年EDA精英挑战赛华为海思赛题第三名",
     icExp1: {
       title: "ICCAD Contest 2025 C题 第11名",
       desc: "增量式布局优化超越详细布局"
