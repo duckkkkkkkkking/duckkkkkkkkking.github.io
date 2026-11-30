@@ -2,42 +2,122 @@
 const galleryAlbums = [
   {
     "title": "EDA Elite Changsha",
+    "cover": "gallery-media/cover-4add9756ea7319e3d13d.webp",
     "photos": [
-      "gallery/5%20EDA%20Elite%20Changsha/3f4614deea834309ddd6ce59d6090186.jpg",
-      "gallery/5%20EDA%20Elite%20Changsha/7ad9dbcc67de275f97117406c2a652a6.jpg",
-      "gallery/5%20EDA%20Elite%20Changsha/edd98c9b9f667eb1e50c9f328d31ce33.jpg"
+      {
+        "preview": "gallery-media/preview-e20c5d2a16d484a68e71.webp",
+        "original": "gallery/5%20EDA%20Elite%20Changsha/3f4614deea834309ddd6ce59d6090186.jpg",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "preview": "gallery-media/preview-d992b69a06a7653f0917.webp",
+        "original": "gallery/5%20EDA%20Elite%20Changsha/7ad9dbcc67de275f97117406c2a652a6.jpg",
+        "width": 1440,
+        "height": 1080
+      },
+      {
+        "preview": "gallery-media/preview-e281aa3fec4d061912fd.webp",
+        "original": "gallery/5%20EDA%20Elite%20Changsha/edd98c9b9f667eb1e50c9f328d31ce33.jpg",
+        "width": 1440,
+        "height": 1080
+      }
     ]
   },
   {
     "title": "semporna",
+    "cover": "gallery-media/cover-bc78cddc0a9a2974b915.webp",
     "photos": [
-      "gallery/4%20semporna/656da40877aab9ceb8ff9875c2ad21eb.jpg",
-      "gallery/4%20semporna/9ebd8c7db166aa82ff4ea3a541bc4e3a.jpg",
-      "gallery/4%20semporna/b8d30ea5d692c7be25fdd3b1870e7ec2.jpg",
-      "gallery/4%20semporna/cdfdc2b638db6d511006c7adcb034424.jpg",
-      "gallery/4%20semporna/e4039731a2db8fe7347b93e9b310b4e3.jpg"
+      {
+        "preview": "gallery-media/preview-fc3a360bf6b89e2404cd.webp",
+        "original": "gallery/4%20semporna/656da40877aab9ceb8ff9875c2ad21eb.jpg",
+        "width": 1440,
+        "height": 1080
+      },
+      {
+        "preview": "gallery-media/preview-bbbf26bd8712cfe3d06a.webp",
+        "original": "gallery/4%20semporna/9ebd8c7db166aa82ff4ea3a541bc4e3a.jpg",
+        "width": 1440,
+        "height": 1080
+      },
+      {
+        "preview": "gallery-media/preview-910f233267a59e2ded61.webp",
+        "original": "gallery/4%20semporna/b8d30ea5d692c7be25fdd3b1870e7ec2.jpg",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "preview": "gallery-media/preview-a2e7629f4c874b461ed5.webp",
+        "original": "gallery/4%20semporna/cdfdc2b638db6d511006c7adcb034424.jpg",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "preview": "gallery-media/preview-de3770f82cc462bb0e75.webp",
+        "original": "gallery/4%20semporna/e4039731a2db8fe7347b93e9b310b4e3.jpg",
+        "width": 1028,
+        "height": 1440
+      }
     ]
   },
   {
     "title": "kota kinabalu",
+    "cover": "gallery-media/cover-01cb68f6d047d59e79fe.webp",
     "photos": [
-      "gallery/3%20kota%20kinabalu/4e05e8c053488d8771540afecbf78fec.jpg",
-      "gallery/3%20kota%20kinabalu/82f39811a4fcb7fa2efc4d2a65c0ffce.jpg",
-      "gallery/3%20kota%20kinabalu/d02a2737e5d2e273d752a80b7c4a8023.jpg",
-      "gallery/3%20kota%20kinabalu/ed4e1c7529bb560b056595ddc38f8030.jpg"
+      {
+        "preview": "gallery-media/preview-591ea2346a4b305d18c5.webp",
+        "original": "gallery/3%20kota%20kinabalu/4e05e8c053488d8771540afecbf78fec.jpg",
+        "width": 1440,
+        "height": 1080
+      },
+      {
+        "preview": "gallery-media/preview-147fbeb0af950e56115c.webp",
+        "original": "gallery/3%20kota%20kinabalu/82f39811a4fcb7fa2efc4d2a65c0ffce.jpg",
+        "width": 1440,
+        "height": 1080
+      },
+      {
+        "preview": "gallery-media/preview-aacd337115afa066300a.webp",
+        "original": "gallery/3%20kota%20kinabalu/d02a2737e5d2e273d752a80b7c4a8023.jpg",
+        "width": 1080,
+        "height": 1440
+      },
+      {
+        "preview": "gallery-media/preview-3581023c656df228ab84.webp",
+        "original": "gallery/3%20kota%20kinabalu/ed4e1c7529bb560b056595ddc38f8030.jpg",
+        "width": 1080,
+        "height": 1440
+      }
     ]
   },
   {
     "title": "luxembourg",
+    "cover": "gallery-media/cover-adb8f933283c5b62cb05.webp",
     "photos": [
-      "gallery/2%20luxembourg/luxembourg.jpg"
+      {
+        "preview": "gallery-media/preview-06b6e8dd88317695f248.webp",
+        "original": "gallery/2%20luxembourg/luxembourg.jpg",
+        "width": 1080,
+        "height": 1440
+      }
     ]
   },
   {
     "title": "first paper",
+    "cover": "gallery-media/cover-d7c636383ea36921d994.webp",
     "photos": [
-      "gallery/1%20first%20paper/83a5239d949307e29ab4b1049fc8efdd.jpg",
-      "gallery/1%20first%20paper/selfie.jpg"
+      {
+        "preview": "gallery-media/preview-c0ff03022056376f643b.webp",
+        "original": "gallery/1%20first%20paper/83a5239d949307e29ab4b1049fc8efdd.jpg",
+        "width": 1054,
+        "height": 1235
+      },
+      {
+        "preview": "gallery-media/preview-c55821e9fb6c377a706d.webp",
+        "original": "gallery/1%20first%20paper/selfie.jpg",
+        "width": 1080,
+        "height": 1440
+      }
     ]
   }
 ];

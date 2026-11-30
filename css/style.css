@@ -513,7 +513,7 @@ a:hover {
 
 .gallery-grid[hidden] { display: none; }
 #albumTitle { margin: 12px 0; }
-#albumPhotos img { display: block; width: 100%; border-radius: 12px; }
+#albumPhotos img { display: block; width: 100%; height: auto; border-radius: 12px; }
 
 .gallery-item {
   font: inherit;

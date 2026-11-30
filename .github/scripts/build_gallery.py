@@ -2,15 +2,31 @@
 import hashlib
 import json
 import re
+from io import BytesIO
 from pathlib import Path
 from urllib.parse import quote
+
+from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parents[2]
 IMAGE_TYPES = {".jpg", ".jpeg", ".png", ".webp", ".avif", ".gif", ".bmp"}
 
 
+def save_variant(image, output, kind, quality):
+    # Hash the encoded bytes so changed images get fresh browser cache entries.
+    buffer = BytesIO()
+    image.save(buffer, format="WEBP", quality=quality)
+    data = buffer.getvalue()
+    destination = output / f"{kind}-{hashlib.sha256(data).hexdigest()[:20]}.webp"
+    destination.write_bytes(data)
+    return destination.relative_to(ROOT).as_posix()
+
+
 def build_albums():
     albums = []
+    output = ROOT / "gallery-media"
+    output.mkdir(exist_ok=True)
+    generated = set()
     gallery = ROOT / "gallery"
     for folder in gallery.iterdir() if gallery.exists() else ():
         if not folder.is_dir() or folder.name.startswith("."):
@@ -18,14 +34,26 @@ def build_albums():
         match = re.fullmatch(r"(\d+)\s+(.+)", folder.name)
         priority = int(match[1]) if match else -1
         title = match[2].strip() if match else folder.name
-        photos = [
-            quote(photo.relative_to(ROOT).as_posix())
-            for photo in sorted(folder.iterdir())
-            if photo.is_file() and not photo.name.startswith(".")
-            and photo.suffix.lower() in IMAGE_TYPES
-        ]
+        photos = []
+        for path in sorted(folder.iterdir()):
+            if not path.is_file() or path.name.startswith(".") or path.suffix.lower() not in IMAGE_TYPES:
+                continue
+            with Image.open(path) as source:
+                image = ImageOps.exif_transpose(source).convert("RGBA" if "A" in source.getbands() or "transparency" in source.info else "RGB")
+                image.thumbnail((1440, 1440), Image.Resampling.LANCZOS)
+                preview = save_variant(image, output, "preview", 80)
+                if not photos:
+                    thumbnail = ImageOps.fit(image, (480, 320), method=Image.Resampling.LANCZOS)
+                    cover = save_variant(thumbnail, output, "cover", 70)
+                    generated.add(cover)
+                photos.append({"preview": preview, "original": quote(path.relative_to(ROOT).as_posix()),
+                               "width": image.width, "height": image.height})
+                generated.add(preview)
         if photos:
-            albums.append((-priority, folder.name, {"title": title, "photos": photos}))
+            albums.append((-priority, folder.name, {"title": title, "cover": cover, "photos": photos}))
+    for path in output.glob("*.webp"):
+        if re.fullmatch(r"(cover|preview)-[0-9a-f]{20}\.webp", path.name) and path.relative_to(ROOT).as_posix() not in generated:
+            path.unlink()
     return [album for _, _, album in sorted(albums)]
 
 

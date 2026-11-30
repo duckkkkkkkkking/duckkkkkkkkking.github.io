@@ -153,7 +153,7 @@
       const cover = new Image();
       cover.alt = '';
       cover.loading = 'lazy';
-      cover.src = album.photos[0];
+      cover.src = album.cover;
       const caption = document.createElement('span');
       caption.className = 'gallery-caption';
       caption.textContent = album.title;
@@ -163,13 +163,15 @@
       card.addEventListener('click', () => {
         openedCard = card;
         title.textContent = album.title;
-        for (const [index, src] of album.photos.entries()) {
+        for (const [index, image] of album.photos.entries()) {
           const photo = new Image();
           photo.loading = 'lazy';
           photo.alt = album.title + ' (' + (index + 1) + '/' + album.photos.length + ')';
-          photo.src = src;
+          photo.width = image.width;
+          photo.height = image.height;
+          photo.src = image.preview;
           const link = document.createElement('a');
-          link.href = src;
+          link.href = image.original;
           link.append(photo);
           photos.append(link);
         }
