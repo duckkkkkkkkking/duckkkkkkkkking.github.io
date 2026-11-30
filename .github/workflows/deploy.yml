@@ -33,7 +33,7 @@ jobs:
         uses: burnett01/rsync-deployments@7.0.1
         with:
           # Only mirror directories owned by this website.
-          switches: -avzr --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r --delete --include=/gallery/*** --include=/gallery-media/*** --include=/css/*** --include=/js/*** --include=/index.html --include=/photo.jpg --include=/profile.jpg --exclude=*
+          switches: -avzr --checksum --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r --delete --include=/gallery/*** --include=/gallery-media/*** --include=/css/*** --include=/js/*** --include=/index.html --include=/photo.jpg --include=/profile.jpg --exclude=*
           path: ./
           remote_path: /var/www/yuxuanhu/
           remote_host: ${{ matrix.host }}

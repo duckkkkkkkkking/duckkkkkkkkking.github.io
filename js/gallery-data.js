@@ -2,8 +2,14 @@
 const galleryAlbums = [
   {
     "title": "EDA Elite Changsha",
-    "cover": "gallery-media/cover-4add9756ea7319e3d13d.webp",
+    "cover": "gallery-media/cover-8879976145790132d800.webp",
     "photos": [
+      {
+        "preview": "gallery-media/preview-e281aa3fec4d061912fd.webp",
+        "original": "gallery/5%20EDA%20Elite%20Changsha/1.jpg",
+        "width": 1440,
+        "height": 1080
+      },
       {
         "preview": "gallery-media/preview-e20c5d2a16d484a68e71.webp",
         "original": "gallery/5%20EDA%20Elite%20Changsha/3f4614deea834309ddd6ce59d6090186.jpg",
@@ -13,12 +19,6 @@ const galleryAlbums = [
       {
         "preview": "gallery-media/preview-d992b69a06a7653f0917.webp",
         "original": "gallery/5%20EDA%20Elite%20Changsha/7ad9dbcc67de275f97117406c2a652a6.jpg",
-        "width": 1440,
-        "height": 1080
-      },
-      {
-        "preview": "gallery-media/preview-e281aa3fec4d061912fd.webp",
-        "original": "gallery/5%20EDA%20Elite%20Changsha/edd98c9b9f667eb1e50c9f328d31ce33.jpg",
         "width": 1440,
         "height": 1080
       }
