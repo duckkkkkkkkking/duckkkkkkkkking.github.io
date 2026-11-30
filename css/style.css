@@ -73,6 +73,8 @@ html {
 }
 
 body {
+  display: flex;
+  flex-direction: column;
   font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   background: var(--bg-primary);
   color: var(--text-primary);
@@ -171,7 +173,7 @@ a:hover {
    ============================================================ */
 .main-container {
   display: flex;
-  min-height: 100vh;
+  flex: 1;
   padding-top: 48px;
 }
 
@@ -179,24 +181,21 @@ a:hover {
    Sidebar
    ============================================================ */
 .sidebar {
-  width: 300px;
-  min-width: 300px;
+  flex: 0 0 clamp(220px, 20vw, 300px);
   background: var(--bg-sidebar);
   color: var(--text-sidebar);
   display: flex;
   flex-direction: column;
-  padding: 40px 24px 24px;
   transition: background 0.3s ease, color 0.3s ease;
-  position: fixed;
-  top: 48px;
-  bottom: 0;
-  left: 0;
-  overflow-y: auto;
-  z-index: 50;
   border-right: 1px solid var(--border-sidebar);
 }
 
 .sidebar-inner {
+  position: sticky;
+  top: 48px;
+  padding: 40px 24px 24px;
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -300,9 +299,8 @@ a:hover {
    ============================================================ */
 .content {
   flex: 1;
-  margin-left: 300px;
-  padding: 32px 40px;
-  min-height: calc(100vh - 48px);
+  min-width: 0;
+  padding: clamp(20px, 2.5vw, 40px) clamp(16px, 3vw, 64px);
   transition: background 0.3s ease;
 }
 
@@ -506,9 +504,11 @@ a:hover {
    ============================================================ */
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-  gap: 20px;
-  max-width: 1000px;
+  --gap: clamp(12px, 1.4vw, 28px);
+  --tile-min: clamp(230px, 17vw, 370px);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--tile-min), calc((100% - 4 * var(--gap)) / 5))), 1fr));
+  gap: var(--gap);
+  align-items: start;
 }
 
 .gallery-grid[hidden] { display: none; }
@@ -531,11 +531,12 @@ a:hover {
 }
 .gallery-item img {
   width: 100%;
-  height: 240px;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
   display: block;
 }
 .gallery-caption {
+  overflow-wrap: anywhere;
   display: block;
   padding: 12px 16px;
   font-size: 0.9rem;
@@ -564,10 +565,6 @@ a:hover {
    ICP Footer
    ============================================================ */
 .icp-footer {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
   text-align: center;
   padding: 4px 0;
   background: var(--bg-secondary);
@@ -586,64 +583,65 @@ a:hover {
 /* ============================================================
    Responsive
    ============================================================ */
-@media (max-width: 900px) {
+@media (max-width: 860px) {
+  .main-container { flex-direction: column; }
   .sidebar {
-    width: 260px;
-    min-width: 260px;
-    padding: 30px 18px 18px;
+    flex: none;
+    padding: 16px clamp(16px, 3vw, 28px);
+    border-right: 0;
+    border-bottom: 1px solid var(--border-sidebar);
   }
-  .content {
-    margin-left: 260px;
-    padding: 24px 20px;
+  .top-bar { padding-inline: 16px; }
+  .tab-nav { margin-bottom: 18px; }
+  .sidebar-inner {
+    position: static;
+    padding: 0;
+    max-height: none;
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 4px 16px;
+    align-items: center;
+    text-align: left;
   }
+
   .avatar-wrapper {
-    width: 120px;
+    grid-row: 1 / span 3;
+    width: 100%;
+    margin: 0;
   }
-  .name {
-    font-size: 1.3rem;
+
+  .sidebar-inner :is(.name, .title, .affiliation) {
+    grid-column: 2;
+    margin: 0;
   }
-  .sidebar {
-    bottom: 24px;
+
+  .sidebar-inner .name { align-self: end; }
+  .sidebar-inner .affiliation { align-self: start; }
+
+  .contact-info {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    padding: 12px 86px 0 0;
+    margin: 12px 0 0;
+    border-top: 1px solid var(--divider-sidebar);
+  }
+
+  .social-links {
+    grid-column: 2;
+    grid-row: 4;
+    justify-self: end;
+    align-self: end;
+    width: auto;
+    gap: 6px;
+    border: 0;
+    padding: 0;
   }
 }
 
-@media (max-width: 700px) {
-  .main-container {
-    flex-direction: column;
-  }
-  .sidebar {
-    position: relative;
-    top: 0;
-    width: 100%;
-    min-width: 100%;
-    height: auto;
-    padding: 24px 20px;
-  }
-  .content {
-    margin-left: 0;
-    padding: 20px 16px;
-  }
-  .avatar-wrapper {
-    width: 100px;
-  }
-  .sidebar-inner {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 16px;
-    text-align: center;
-  }
-  .contact-info, .social-links {
-    border-top: none;
-    padding-top: 0;
-  }
-  .top-bar {
-    padding: 0 12px;
-  }
-  .tab-nav {
-    overflow-x: auto;
-    white-space: nowrap;
-  }
+@media (max-width: 600px) {
+  #albumList { --tile-min: 155px; }
+  #albumPhotos { grid-template-columns: minmax(0, 1fr); }
+  .gallery-caption { padding: 8px; }
 }
 
 /* Dark-mode details */
@@ -682,45 +680,4 @@ a:hover {
 [data-theme="dark"] :focus-visible {
   outline: 2px solid var(--accent-hover);
   outline-offset: 2px;
-}
-
-@media (max-width: 700px) {
-  [data-theme="dark"] .sidebar-inner {
-    display: grid;
-    grid-template-columns: 76px minmax(0, 1fr);
-    gap: 4px 16px;
-    align-items: center;
-    text-align: left;
-  }
-
-  [data-theme="dark"] .avatar-wrapper {
-    grid-row: 1 / span 3;
-    width: 100%;
-    margin: 0;
-  }
-
-  [data-theme="dark"] .sidebar-inner :is(.name, .title, .affiliation) {
-    grid-column: 2;
-    margin: 0;
-  }
-
-  [data-theme="dark"] .sidebar-inner .name { align-self: end; }
-  [data-theme="dark"] .sidebar-inner .affiliation { align-self: start; }
-
-  [data-theme="dark"] .contact-info {
-    grid-column: 1 / -1;
-    grid-row: 4;
-    padding: 12px 86px 0 0;
-    margin: 12px 0 0;
-    border-top: 1px solid var(--divider-sidebar);
-  }
-
-  [data-theme="dark"] .social-links {
-    grid-column: 2;
-    grid-row: 4;
-    justify-self: end;
-    align-self: end;
-    width: auto;
-    gap: 6px;
-  }
 }
